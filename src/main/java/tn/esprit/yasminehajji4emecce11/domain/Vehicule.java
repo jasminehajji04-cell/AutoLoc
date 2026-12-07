@@ -1,6 +1,6 @@
 package tn.esprit.yasminehajji4emecce11.domain;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -43,7 +43,6 @@ public class Vehicule {
     private StatutVehicule statut;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JsonBackReference
     private Agence agence;
 
     @ManyToMany(fetch = FetchType.LAZY)
@@ -55,7 +54,10 @@ public class Vehicule {
     private Set<Equipement> equipements = new HashSet<>();
 
     @OneToMany(mappedBy = "vehicule", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
+    @JsonIgnore
     private List<Maintenance> maintenances = new ArrayList<>();
 
-
+    @OneToMany(mappedBy = "vehicule", fetch = FetchType.LAZY)
+    @JsonIgnore
+    private List<Reservation> reservations = new ArrayList<>();
 }

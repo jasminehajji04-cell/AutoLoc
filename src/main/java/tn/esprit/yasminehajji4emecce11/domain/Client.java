@@ -1,5 +1,7 @@
 package tn.esprit.yasminehajji4emecce11.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -13,6 +15,7 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Client {
 
     @Id
@@ -38,6 +41,10 @@ public class Client {
     private LocalDate dateInscription;
 
     @OneToMany(mappedBy = "client", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
+    @JsonIgnore
     private List<Reservation> reservations = new ArrayList<>();
 
+    @Column(nullable = false, length = 20,
+            columnDefinition = "varchar(20) default 'PARTICULIER'")
+    private String type = "PARTICULIER";   // PARTICULIER, ENTREPRISE ou VIP
 }

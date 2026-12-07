@@ -1,6 +1,7 @@
 package tn.esprit.yasminehajji4emecce11.domain;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -10,6 +11,7 @@ import java.util.Set;
 @Entity
 @Table(name = "agence")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Agence {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idAgence;
@@ -27,11 +29,10 @@ public class Agence {
     private String telephone;
 
     @OneToMany(mappedBy = "agence")
-    @JsonManagedReference
+    @JsonIgnore
     private Set<Vehicule> vehicule;
 
     @OneToMany(mappedBy = "agence")
+    @JsonIgnore
     private List<Employe> employes;
-
-
 }

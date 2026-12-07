@@ -6,7 +6,9 @@ import lombok.*;
 import java.time.LocalDate;
 
 import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 @Entity
 @Table(name = "maintenance")
 @Getter

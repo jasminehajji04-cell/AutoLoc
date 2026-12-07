@@ -1,5 +1,5 @@
 package tn.esprit.yasminehajji4emecce11.domain;
 
 public enum ModePaiement {
-    CARTE, ESPECES, VIREMENT
+    CARTE, ESPECES, VIREMENT, WALLET
 }
