@@ -14,7 +14,6 @@ import tn.esprit.yasminehajji4emecce11.web.dto.NbVehiculesAgenceDTO;
 
 public interface IVehiculeRepository extends JpaRepository<Vehicule, Long> {
 
-    // ===================== Étape 6 : Keywords =====================
 
     // K1 : véhicules d'une marque
     List<Vehicule> findByMarque(String marque);

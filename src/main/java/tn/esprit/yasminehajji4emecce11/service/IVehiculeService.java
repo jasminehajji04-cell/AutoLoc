@@ -12,7 +12,7 @@ import tn.esprit.yasminehajji4emecce11.web.dto.VehiculeResumeDTO;
 
 public interface IVehiculeService {
 
-    // CRUD
+
     VehiculeResponseDTO create(VehiculeRequestDTO dto);
     VehiculeResponseDTO findById(Long id);
     List<VehiculeResumeDTO> findAll();
@@ -20,7 +20,7 @@ public interface IVehiculeService {
     void deleteById(Long id);
     VehiculeResponseDTO assignToagence(Long idvehicule, Long idagence);
 
-    // Keywords K1 à K10
+
     List<VehiculeResumeDTO> findByMarque(String marque);
     List<VehiculeResumeDTO> findByCategorieAndStatut(CategorieVehicule categorie, StatutVehicule statut);
     List<VehiculeResumeDTO> findByTarifEntre(BigDecimal min, BigDecimal max);
@@ -32,7 +32,7 @@ public interface IVehiculeService {
     List<VehiculeResumeDTO> findByAgence(Long agenceId);
     List<VehiculeResumeDTO> findSansAgence();
 
-    // Jointures J1 à J8 (J7 est utilisée par findById)
+
     List<VehiculeResumeDTO> findByVilleAgence(String ville);
     List<VehiculeResumeDTO> findByEquipement(String libelle);
     List<VehiculeResumeDTO> findAvecAuMoinsNEquipements(long n);

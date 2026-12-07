@@ -98,7 +98,7 @@ public class VehiculeController {
         return vehiculeService.assignToagence(idvehicule, idagence);
     }
 
-    // ===================== Keywords K1 à K10 =====================
+
 
     @Operation(summary = "K1 - Véhicules d'une marque")
     @GetMapping("/recherche/marque/{marque}")
@@ -164,7 +164,7 @@ public class VehiculeController {
         return vehiculeService.findSansAgence();
     }
 
-    // ===================== Jointures J1 à J8 =====================
+
 
     @Operation(summary = "J1 - Véhicules des agences d'une ville")
     @GetMapping("/ville/{ville}")

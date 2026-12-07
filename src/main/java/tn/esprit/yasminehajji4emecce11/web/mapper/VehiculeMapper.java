@@ -32,7 +32,6 @@ public interface VehiculeMapper {
     @Mapping(target = "maintenances", ignore = true)
     Vehicule toEntity(VehiculeRequestDTO dto);
 
-    // 4. Conversion d'un élément de la collection d'équipements
     default String toLibelle(Equipement equipement) {
         return equipement.getLibelle();
     }

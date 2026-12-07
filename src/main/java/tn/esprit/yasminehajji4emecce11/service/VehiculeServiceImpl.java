@@ -32,7 +32,7 @@ public class VehiculeServiceImpl implements IVehiculeService {
 
     @Override
     public VehiculeResponseDTO findById(Long id) {
-        // J7 : véhicule + agence + équipements en une seule requête
+
         Vehicule vehicule = vehiculeRepository.findByIdAvecEquipements(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Vehicule", id));
         return vehiculeMapper.toDto(vehicule);
@@ -99,7 +99,7 @@ public class VehiculeServiceImpl implements IVehiculeService {
         return vehiculeMapper.toDto(vehiculeRepository.save(vehicule));
     }
 
-    // ===================== Keywords =====================
+
 
     @Override
     public List<VehiculeResumeDTO> findByMarque(String marque) {
